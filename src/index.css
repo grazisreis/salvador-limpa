@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Montserrat Variable", "Montserrat", ui-sans-serif, system-ui,
+    "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Base clara, com leve tom azulado, como os portais de serviços */
+  --color-paper: #eef2f6;
+  --color-surface: #ffffff;
+  --color-ink: #0e2a3a;
+  --color-muted: #52677a;
+  --color-line: #d7e1e8;
+
+  /* Identidade visual Salvador Limpa */
+  --color-mangue: #004d9f;
+  --color-mangue-600: #003a78;
+  --color-navy: #002f40;
+  --color-clay: #c62828;
+  --color-ocean: #0b6f86;
+  --color-ochre: #a86a00;
+  --color-sky: #2abeec;
+  --color-teal: #08a89a;
+  --color-leaf: #6acc95;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper text-ink antialiased;
+    font-feature-settings: "cv05", "ss01";
+    overflow-x: clip;
+  }
+
+  ::selection {
+    @apply bg-mangue/15 text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-mangue-600;
+  }
+}
+
+/* ---------- Faixa colorida institucional ---------- */
+.barra-pms {
+  display: flex;
+  height: 6px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.barra-pms > span {
+  flex: 1 1 0;
+}
+
+.barra-pms > span:nth-child(1) {
+  background: #08a89a;
+}
+.barra-pms > span:nth-child(2) {
+  background: #6acc95;
+}
+.barra-pms > span:nth-child(3) {
+  background: #2abeec;
+}
+.barra-pms > span:nth-child(4) {
+  background: #247dc0;
+}
+.barra-pms > span:nth-child(5) {
+  background: #2490cd;
+}
+
+/* ---------- Mapa ---------- */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #e7edf2;
+}
+
+.leaflet-tile {
+  filter: none;
+}
+
+.leaflet-control-attribution {
+  font-size: 9px;
+  color: #52677a;
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.leaflet-bar a {
+  color: #0e2a3a;
+}
+
+.leaflet-top.leaflet-right {
+  right: 8px;
+}
+
+.leaflet-top.leaflet-right .leaflet-control {
+  margin-top: 6px;
+}
+
+.leaflet-tooltip {
+  border: 0;
+  border-radius: 4px;
+  background: #0e2a3a;
+  color: #ffffff;
+  padding: 5px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(14, 42, 58, 0.25);
+}
+
+.leaflet-tooltip-top::before {
+  border-top-color: #0e2a3a;
+}
+
+/* Pinos (gota) */
+.sl-pin {
+  position: relative;
+  width: 30px;
+  height: 40px;
+  background: transparent;
+  transition: transform 0.15s ease;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.sl-pin__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 3px rgba(14, 42, 58, 0.4));
+}
+
+.sl-pin:hover {
+  transform: scale(1.12);
+}
+
+
+.sl-pin--eco {
+  color: #ffffff;
+}
+
+.sl-pin--critical::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 9999px;
+  border: 2px solid var(--pin, #c62828);
+  opacity: 0;
+  animation: sl-pulse 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sl-pulse {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+
+/* Esteira de conscientização */
+.sl-marquee-track {
+  display: inline-flex;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: none;
+  min-width: 0;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  animation: sl-marquee 38s linear infinite;
+  animation-iteration-count: infinite !important;
+  will-change: transform;
+}
+
+.sl-marquee-track > span {
+  flex: 0 0 auto;
+}
+
+.sl-marquee-sep {
+  color: #f9b230;
+  padding: 0 0.75rem;
+}
+
+@keyframes sl-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Acessibilidade ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .sl-marquee-track {
+    animation: sl-marquee 38s linear infinite !important;
+  }
+}
+
+/* ---------- Utilidades ---------- */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@keyframes sl-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade {
+  animation: sl-fade 0.3s ease both;
+}
+
+@keyframes sl-sheet {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet {
+  animation: sl-sheet 0.25s ease both;
+}
