@@ -206,7 +206,7 @@ export function MapaPage({
               value={bairro}
               onChange={(evento) => setBairro(evento.target.value)}
               aria-label="Filtrar por bairro"
-              className="h-9 text-xs"
+              className="h-11 text-base sm:h-9 sm:text-xs"
             >
               <option value="todos">Todos os bairros</option>
               {BAIRROS.map((item) => (
@@ -220,7 +220,7 @@ export function MapaPage({
               value={categoria}
               onChange={(evento) => setCategoria(evento.target.value)}
               aria-label="Filtrar por categoria"
-              className="h-9 text-xs"
+              className="h-11 text-base sm:h-9 sm:text-xs"
             >
               <option value="todas">Todas as categorias</option>
               {(Object.keys(CATEGORIAS) as (keyof typeof CATEGORIAS)[]).map(

@@ -34,6 +34,16 @@
     text-size-adjust: 100%;
   }
 
+  /* Toque rápido: remove o atraso de toque em mobile e evita zoom por duplo toque */
+  button,
+  [role='button'],
+  a,
+  label,
+  select,
+  summary {
+    touch-action: manipulation;
+  }
+
   body {
     @apply bg-paper text-ink antialiased;
     font-feature-settings: "cv05", "ss01";
@@ -239,6 +249,10 @@
 
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
 }
 
 @keyframes sl-fade {

@@ -691,7 +691,7 @@ export function DenunciarPage({
                     maxLength={300}
                     rows={3}
                     placeholder="Volume, cheiro, se bloqueia a passagem…"
-                    className="w-full resize-none rounded-lg border border-line bg-surface px-3 py-2.5 text-sm text-ink transition placeholder:text-muted/70 focus:border-mangue-600 focus:ring-1 focus:ring-mangue-600"
+                    className="w-full resize-none rounded-lg border border-line bg-surface px-3 py-2.5 text-base text-ink transition placeholder:text-muted/70 focus:border-mangue-600 focus:ring-1 focus:ring-mangue-600 sm:text-sm"
                   />
                 </Field>
 
@@ -708,7 +708,7 @@ export function DenunciarPage({
                     </div>
                     <div className="flex justify-between gap-3">
                       <dt className="shrink-0 text-muted">Endereço</dt>
-                      <dd className="max-w-[70%] text-right font-semibold text-ink">
+                      <dd className="max-w-[70%] break-words text-right font-semibold text-ink">
                         {endereco || 'Não informado'}
                       </dd>
                     </div>

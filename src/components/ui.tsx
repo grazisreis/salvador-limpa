@@ -309,7 +309,7 @@ export function Modal({
     >
       <div
         className={cn(
-          'animate-sheet flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-line bg-surface shadow-xl sm:rounded-xl',
+          'animate-sheet pb-safe flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-line bg-surface shadow-xl sm:rounded-xl',
           larguras[size],
         )}
       >

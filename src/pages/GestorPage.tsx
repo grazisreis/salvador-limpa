@@ -51,7 +51,7 @@ function StatusControl({
             onClick={() => onChange(chave)}
             aria-pressed={ativo}
             className={cn(
-              'rounded px-2 py-1 text-[10px] font-semibold transition',
+              'min-h-9 rounded px-2.5 py-1.5 text-[11px] font-semibold transition',
               ativo
                 ? 'bg-mangue text-paper'
                 : 'text-muted hover:bg-surface hover:text-ink',

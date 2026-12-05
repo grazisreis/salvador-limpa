@@ -98,22 +98,30 @@ export function AppShell({
     if (item.id === 'gestor') return sessao?.papel === 'gestor'
     return true
   })
+  // Colunas da navegação inferior acompanham o número de itens (varia com a sessão).
+  const colunasNav =
+    itens.length <= 3
+      ? 'grid-cols-3'
+      : itens.length === 4
+        ? 'grid-cols-4'
+        : 'grid-cols-5'
   const [contaAberta, setContaAberta] = useState(false)
   const [emailLogin, setEmailLogin] = useState('')
   const [senhaLogin, setSenhaLogin] = useState('')
   const [erroLogin, setErroLogin] = useState('')
 
-  function entrarNoHeader(evento: FormEvent<HTMLFormElement>) {
+  function entrarNoHeader(evento: FormEvent<HTMLFormElement>): boolean {
     evento.preventDefault()
     setErroLogin('')
     const conta = autenticar(emailLogin, senhaLogin)
     if (!conta) {
       setErroLogin('E-mail ou senha incorretos.')
-      return
+      return false
     }
     setEmailLogin('')
     setSenhaLogin('')
     onEntrar(sessaoDe(conta))
+    return true
   }
 
   function fecharConta() {
@@ -148,13 +156,13 @@ export function AppShell({
       </div>
 
       {/* Cabeçalho principal */}
-      <div className="sticky top-0 z-40 lg:static">
+      <div className="pt-safe sticky top-0 z-40 lg:static">
         <header className="relative z-40 bg-mangue text-white">
-          <div className="flex h-14 w-full max-w-7xl items-center justify-between gap-3 px-6 sm:h-16 lg:min-h-[84px] lg:h-auto lg:px-4 lg:py-2">
+          <div className="flex h-14 w-full max-w-7xl items-center justify-between gap-2 px-4 sm:h-16 sm:gap-3 sm:px-6 lg:min-h-[84px] lg:h-auto lg:px-4 lg:py-2">
             <button
               type="button"
               onClick={() => onNavegar('mapa')}
-              className="ml-[2cm] min-w-0 rounded text-left"
+              className="min-w-0 rounded text-left"
               aria-label="Ir para o mapa"
             >
               <span className="lg:hidden">
@@ -320,7 +328,7 @@ export function AppShell({
         className={cn(
           'flex-1',
           semMoldura
-            ? 'flex min-h-0 flex-col'
+            ? 'flex min-h-0 flex-col pb-[calc(7rem+env(safe-area-inset-bottom))] lg:pb-0'
             : 'mx-auto w-full max-w-7xl px-4 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-5 sm:pt-6 lg:px-8 lg:pb-14 lg:pt-8',
         )}
       >
@@ -434,7 +442,7 @@ export function AppShell({
         className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 shadow-[0_-4px_16px_rgba(14,42,58,0.06)] backdrop-blur lg:hidden"
         aria-label="Navegação inferior"
       >
-        <div className="mx-auto grid max-w-md grid-cols-5 items-end px-1">
+        <div className={cn('mx-auto grid max-w-md items-end px-1', colunasNav)}>
           {itens.map((item) => {
             const Icone = item.icon
             const selecionado = pagina === item.id
@@ -557,10 +565,53 @@ export function AppShell({
                   Sair da conta
                 </Button>
               ) : (
-                <Button onClick={() => { onNavegar('login'); fecharConta() }}>
-                  <LogIn className="size-4" aria-hidden />
-                  Entrar
-                </Button>
+                <form
+                  onSubmit={(evento) => {
+                    if (entrarNoHeader(evento)) fecharConta()
+                  }}
+                  className="grid gap-2"
+                  aria-label="Entrar na sua conta"
+                >
+                  <input
+                    type="email"
+                    value={emailLogin}
+                    onChange={(evento) => setEmailLogin(evento.target.value)}
+                    placeholder="E-mail"
+                    aria-label="E-mail"
+                    autoComplete="email"
+                    required
+                    className="h-11 w-full rounded-md border border-line bg-surface px-3 text-base text-ink placeholder:text-muted/70 focus:border-mangue focus:ring-1 focus:ring-mangue"
+                  />
+                  <input
+                    type="password"
+                    value={senhaLogin}
+                    onChange={(evento) => setSenhaLogin(evento.target.value)}
+                    placeholder="Senha"
+                    aria-label="Senha"
+                    autoComplete="current-password"
+                    required
+                    className="h-11 w-full rounded-md border border-line bg-surface px-3 text-base text-ink placeholder:text-muted/70 focus:border-mangue focus:ring-1 focus:ring-mangue"
+                  />
+                  {erroLogin ? (
+                    <p className="text-[12px] font-medium text-clay" role="alert">
+                      {erroLogin}
+                    </p>
+                  ) : null}
+                  <Button type="submit" className="w-full">
+                    <LogIn className="size-4" aria-hidden />
+                    Entrar
+                  </Button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onNavegar('login')
+                      fecharConta()
+                    }}
+                    className="w-full text-center text-[12px] font-semibold text-muted underline-offset-2 hover:text-mangue hover:underline"
+                  >
+                    Criar conta
+                  </button>
+                </form>
               )}
             </div>
           </div>
